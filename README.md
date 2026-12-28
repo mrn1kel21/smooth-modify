@@ -3,93 +3,87 @@
 <h1>Smooth — Bypass Edition</h1>
 
 <p>
-  Форк оболочки <a href="https://github.com/fursonek/smooth">fursonek/smooth</a> для Windows 11<br>
-  со встроенным островом обхода: <b>VPN (Xray-core)</b>, <b>Zapret</b> и <b>Telegram WS Proxy</b>.
+  <b>English</b> | <a href="README.ru.md">Русский</a>
 </p>
 
 <p>
-  <a href="https://github.com/YOUR_USERNAME/smooth-bypass/releases"><img src="https://img.shields.io/github/v/release/YOUR_USERNAME/smooth-bypass?style=flat-square&color=f97316" alt="Release"></a>
+  A fork of <a href="https://github.com/fursonek/smooth">fursonek/smooth</a> for Windows 11<br>
+  with a built-in bypass island: <b>VPN (Xray-core)</b>, <b>Zapret</b>, and <b>Telegram WS Proxy</b>.
+</p>
+
+<p>
+  <a href="https://github.com/mrn1kel21/smooth-bypass/releases"><img src="https://img.shields.io/github/v/release/YOUR_USERNAME/smooth-bypass?style=flat-square&color=f97316" alt="Release"></a>
+  <a href="https://github.com/mrn1kel21/smooth-bypass/releases"><img src="https://img.shields.io/github/downloads/YOUR_USERNAME/smooth-bypass/total?style=flat-square&color=22c55e" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=flat-square&logo=windows" alt="Windows">
-  <img src="https://img.shields.io/badge/Rust-Edition%202024-DEA584?style=flat-square&logo=rust" alt="Rust">
+  <img src="https://img.shields.io/badge/Rust-2024-DEA584?style=flat-square&logo=rust" alt="Rust">
   <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="GPL-3.0">
 </p>
 
-<!-- После загрузки своих скриншотов в docs/images/ раскомментируй блок ниже -->
+<!-- Uncomment after uploading screenshots to docs/images/ -->
 <!--
-<img src="docs/images/island.png" alt="Остров VPN / Zapret / WS в Smooth" width="100%">
+<img src="docs/images/island.png" alt="VPN / Zapret / WS island in Smooth" width="100%">
 -->
 
 </div>
 
 ---
 
-## ✨ Что добавлено поверх оригинального Smooth
+## ✨ What's Added Over Upstream Smooth
 
-Все инструменты управления вынесены на один компактный остров на панели: **`[ 🛡 VPN | ⚡ | ✈ WS ]`**, а настройка и установка компонентов — в новую вкладку **Настройки → Обход**.
+All bypass tools live on a single compact island on the bar — **`[ 🛡 VPN | ⚡ | ✈ WS ]`** — and are configured from the new **Settings → Bypass** tab.
 
-| Модуль | Движок | Что умеет |
+| Module | Backend | Features |
 | :--- | :--- | :--- |
-| **VPN** | [Xray-core](https://github.com/XTLS/Xray-core) (`v26.11.9`) | Парсинг подписок формата **Happ (JSON)**, группировка серверов (`SMART`, `BRIDGE`, `LTE`, `Other`), векторные флаги стран, переключатель системного прокси Windows, проверка падения при старте с логом в `vpn\xray.log`. |
-| **Zapret** | [zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) (`winws2.exe`) | Автосканирование `general*.bat` с натуральной сортировкой (`ALT2` перед `ALT10`), учёт `game_filter.enabled` и `youtube_ws.enabled`, скрытый запуск (через UAC при необходимости), кнопка выбора папки **«Обзор…»**, проверка `bin\winws2.exe` и запуск `service.bat`. |
-| **TG WS** | [tg-ws-proxy-rs](https://github.com/valnesfjord/tg-ws-proxy-rs) | Фоновый локальный MTProto WS-прокси без лишних окон и иконок в трее, автогенерация 32-hex секрета, подключение в Telegram в один клик (`tg://proxy?...`), копирование ссылки, настройка порта и резервного режима Cloudflare. |
+| **VPN** | [Xray-core](https://github.com/XTLS/Xray-core) (`v26.11.9`) | Parses **Happ JSON** subscriptions, groups servers (`SMART`, `BRIDGE`, `LTE`, `Other`), renders vector country flags, toggles the Windows system proxy, logs output to `vpn\xray.log`, and prevents enabling a dead proxy if `xray.exe` exits early. |
+| **Zapret** | [zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube) (`winws2.exe`) | Scans `general*.bat` with natural sorting (`ALT2` before `ALT10`), reads `game_filter.enabled` and `youtube_ws.enabled`, runs hidden (with UAC elevation if needed), includes a native folder picker (**Browse…**), validates `bin\winws2.exe`, and launches `service.bat`. |
+| **TG WS** | [tg-ws-proxy-rs](https://github.com/valnesfjord/tg-ws-proxy-rs) | Headless local MTProto WebSocket proxy (no extra windows or tray icons), auto-generated 32-hex secret, one-click `tg://proxy?...` launch in Telegram Desktop, copy link button, configurable port, and optional Cloudflare fallback. |
 
-### Также сделано
-- 📥 **Установка в один клик** — `Xray-core`, `Zapret` и `tg-ws-proxy-rs` скачиваются и распаковываются прямо из вкладки **Настройки → Обход** встроенными `curl.exe` и `tar.exe` (без сторонних зависимостей).
-- 🌍 **Локализация** — добавлены переводы всех новых элементов на русский (`ru.txt`) и польский (`pl.txt`) языки.
-- 🛡️ **Отключено автообновление с апстрима** — `general.updates` по умолчанию выключено, чтобы Smooth не перезаписал модифицированную сборку оригинальным релизом.
-- 🚫 **Защита от «мёртвого» прокси** — при ошибке запуска `xray.exe` системный прокси Windows не включается, а причина выводится в уведомлении.
-
----
-
-## 📸 Скриншоты
-
-<!-- Сохрани скриншоты в docs/images/ и убери комментарии -->
-<!--
-| Остров на панели | Меню VPN | Меню Zapret |
-| :---: | :---: | :---: |
-| ![bar](docs/images/island.png) | ![vpn](docs/images/vpn-menu.png) | ![zapret](docs/images/zapret-menu.png) |
--->
+### Highlights
+- 📥 **One-click downloads** — `Xray-core`, `Zapret`, and `tg-ws-proxy-rs` download and extract directly from **Settings → Bypass** using built-in Windows `curl.exe` and `tar.exe` (zero extra dependencies).
+- 🌍 **Localization** — all new strings are translated into English, Russian (`ru.txt`), and Polish (`pl.txt`).
+- 🛡️ **Upstream auto-updates disabled by default** — `general.updates` defaults to `false` so upstream releases never overwrite this modified build.
+- 🚫 **No dead proxy trap** — if `xray.exe` fails on startup, Smooth leaves the Windows system proxy off and surfaces the error in a toast notification.
 
 ---
 
-## 🎮 Управление островом
+## 🎮 Island Controls
 
-| Кнопка | ЛКМ | ПКМ |
+| Control | Left-click | Right-click |
 | :--- | :--- | :--- |
-| **`🛡 VPN`** | Включить / отключить VPN | Выбор сервера, отключение, обновление подписки |
-| **`⚡` (Zapret)** | Включить / отключить Zapret | Выбор стратегии (`ALT`…`ALT10`), запуск `service.bat` |
-| **`✈ WS` (Telegram)** | Включить / отключить TG WS Proxy | Вкл/выкл, открыть в Telegram, копировать ссылку, настройки |
+| **`🛡 VPN`** | Toggle VPN on / off | Server list, disconnect, refresh subscription |
+| **`⚡` (Zapret)** | Toggle Zapret on / off | Strategy list (`ALT`…`ALT10`), open `service.bat` |
+| **`✈ WS` (Telegram)** | Toggle TG WS Proxy on / off | Toggle, open in Telegram, copy proxy link, open Bypass settings |
 
 ---
 
-## 🚀 Быстрый старт (готовый `.exe`)
+## 🚀 Quick Start
 
-1. Скачайте последний `smooth.exe` со страницы [Releases](https://github.com/YOUR_USERNAME/smooth-bypass/releases) и запустите.
-2. Откройте **Настройки → Обход** (ПКМ по панели → Настройки).
-3. Нажмите **«Скачать»** рядом с нужными компонентами:
-   - **Xray-core** — для VPN;
-   - **Zapret** — автоматически скачается в `%LOCALAPPDATA%\Smooth\zapret` *(или нажмите **«Обзор…»**, чтобы указать свою папку)*;
-   - **tg-ws-proxy-rs** — для Telegram WS Proxy.
-4. Для **VPN** вставьте ссылку подписки (Happ JSON) и нажмите **«Обновить»**.
-5. Для **Telegram** нажмите **«Открыть в Telegram»** — клиент сам предложит подключить локальный прокси.
+1. Download `smooth.exe` from [Releases](https://github.com/YOUR_USERNAME/smooth-modify/releases) and run it.
+2. Open **Settings → Bypass** (right-click the bar → Settings).
+3. Click **Download** next to the components you need:
+   - **Xray-core** — required for VPN;
+   - **Zapret** — installs to `%LOCALAPPDATA%\Smooth\zapret` *(or click **Browse…** to pick an existing folder)*;
+   - **tg-ws-proxy-rs** — required for Telegram WS Proxy.
+4. For **VPN**, paste your Happ JSON subscription URL and click **Refresh**.
+5. For **Telegram**, click **Open in Telegram** to add the local proxy in one click.
 
-> **SmartScreen и антивирус:** сборка не имеет цифровой подписи, поэтому при первом запуске Windows может показать предупреждение («Подробнее» → «Выполнить в любом случае»). Некоторые антивирусы также ложно реагируют на `WinDivert` / `winws2.exe` и `xray.exe` — при необходимости добавьте папку `%LOCALAPPDATA%\Smooth` в исключения.
+> **SmartScreen & Antivirus:** The binary is unsigned, so Windows SmartScreen may show a prompt on first launch (*More info → Run anyway*). Some antivirus tools also flag `WinDivert` / `winws2.exe` or `xray.exe` as false positives — add `%LOCALAPPDATA%\Smooth` to exclusions if needed.
 
 ---
 
-## 🗂 Где хранятся данные и логи
+## 🗂 Data & Logs
 
-Все данные находятся в `%LOCALAPPDATA%\Smooth\` *(можно открыть через **Настройки → Конфиденциальность → Открыть папку**)*:
+All files live under `%LOCALAPPDATA%\Smooth\` *(accessible via **Settings → Privacy → Open folder**)*:
 
 ```text
 %LOCALAPPDATA%\Smooth\
-├── config.toml            # Настройки Smooth, ссылка подписки, путь к Zapret, порт/секрет TG
+├── config.toml            # Smooth settings, subscription URL, Zapret path, TG port/secret
 ├── vpn\
 │   ├── xray.exe           # Xray-core v26.11.9
-│   ├── subscription.json  # Кэш подписки
-│   ├── active.json        # Активный конфиг сервера
-│   └── xray.log           # Лог последнего запуска Xray
-├── zapret\                # Установленная папка Zapret (если скачана через Smooth)
+│   ├── subscription.json  # Cached subscription
+│   ├── active.json        # Active server config
+│   └── xray.log           # Last Xray startup/runtime log
+├── zapret\                # Auto-installed Zapret folder (optional)
 └── tg-ws-proxy\
     ├── tg-ws-proxy.exe    # tg-ws-proxy-rs
-    └── tg-ws-proxy.log    # Лог Telegram WS Proxy
+    └── tg-ws-proxy.log    # Telegram WS Proxy log
