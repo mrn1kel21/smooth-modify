@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>Smooth — Bypass Edition</h1>
+<h1>Smooth — Modify Edition</h1>
 
 <p>
   <a href="README.md">English</a> | <b>Русский</b>
@@ -12,8 +12,8 @@
 </p>
 
 <p>
-  <a href="https://github.com/mrn1kel21/smooth-bypass/releases"><img src="https://img.shields.io/github/v/release/mrn1kel21/smooth-bypass?style=flat-square&color=f97316" alt="Release"></a>
-  <a href="https://github.com/mrn1kel21/smooth-bypass/releases"><img src="https://img.shields.io/github/downloads/mrn1kel21/smooth-bypass/total?style=flat-square&color=22c55e&v=1" alt="Downloads"></a>
+  <a href="https://github.com/mrn1kel21/smooth-modify/releases"><img src="https://img.shields.io/github/v/release/mrn1kel21/smooth-modify?style=flat-square&color=f97316" alt="Release"></a>
+  <a href="https://github.com/mrn1kel21/smooth-modify/releases"><img src="https://img.shields.io/github/downloads/mrn1kel21/smooth-modify/total?style=flat-square&color=22c55e&v=1" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=flat-square&logo=windows" alt="Windows">
   <img src="https://img.shields.io/badge/Rust-2024-DEA584?style=flat-square&logo=rust" alt="Rust">
   <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="GPL-3.0">
@@ -53,7 +53,7 @@
 
 ## 🚀 Быстрый старт
 
-1. Скачайте `smooth.exe` со страницы [Releases](https://github.com/mrn1kel21/smooth-bypass/releases) и запустите.
+1. Скачайте `smooth.exe` со страницы [Releases](https://github.com/mrn1kel21/smooth-modify/releases) и запустите.
 2. Откройте **Настройки → Обход** (ПКМ по панели → Настройки).
 3. Нажмите **«Скачать»** рядом с нужными компонентами:
    - **Xray-core** — для VPN;
@@ -91,8 +91,8 @@
 Требуется **Rust** (Windows 10/11, x64):
 
 ```powershell
-git clone https://github.com/mrn1kel21/smooth-bypass.git
-cd smooth-bypass
+git clone https://github.com/mrn1kel21/smooth-modify.git
+cd smooth-modify
 cargo test -p smooth-core
 cargo build --release
 ```
