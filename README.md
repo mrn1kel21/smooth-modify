@@ -13,7 +13,7 @@
 
 <p>
   <a href="https://github.com/mrn1kel21/smooth-modify/releases"><img src="https://img.shields.io/github/v/release/mrn1kel21/smooth-modify?style=flat-square&color=f97316" alt="Release"></a>
-  <a href="https://github.com/mrn1kel21/smooth-modify/releases"><img src="https://img.shields.io/github/downloads/mrn1kel21/smooth-modify/total?style=flat-square&color=22c55e" alt="Downloads"></a>
+  <a href="https://github.com/mrn1kel21/smooth-modify/releases"><img src="https://img.shields.io/github/downloads/mrn1kel21/smooth-modify/total?style=flat-square&color=22c55e&v=1" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=flat-square&logo=windows" alt="Windows">
   <img src="https://img.shields.io/badge/Rust-2024-DEA584?style=flat-square&logo=rust" alt="Rust">
   <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="GPL-3.0">
@@ -82,3 +82,50 @@ All files live under `%LOCALAPPDATA%\Smooth\` *(accessible via **Settings → Pr
 └── tg-ws-proxy\
     ├── tg-ws-proxy.exe    # tg-ws-proxy-rs
     └── tg-ws-proxy.log    # Telegram WS Proxy log
+```
+
+---
+
+## 🛠 Build From Source
+
+Requires **Rust** on Windows 10/11 (x64):
+
+```powershell
+git clone https://github.com/mrn1kel21/smooth-modify.git
+cd smooth-modify
+cargo test -p smooth-core
+cargo build --release
+```
+
+The compiled binary is written to:
+```text
+target\release\smooth.exe
+```
+
+---
+
+## 🩺 Troubleshooting
+
+- **VPN starts, but websites don't load:**  
+  Check `%LOCALAPPDATA%\Smooth\vpn\xray.log`. This fork pins **Xray-core `v26.11.9`** because `v26.12.22` removed `settings.vnext`, which many subscriptions still use. If you replaced `xray.exe` manually, click **Update** in **Settings → Bypass**.
+- **Telegram stays on "Connecting…":**  
+  Disable **Cloudflare fallback** first so direct WebSocket is used, or run diagnostics in PowerShell:
+  ```powershell
+  cd "$env:LOCALAPPDATA\Smooth\tg-ws-proxy"
+  .\tg-ws-proxy.exe --check --default-domains
+  Get-Content .\tg-ws-proxy.log -Tail 30
+  ```
+- **Zapret doesn't start or shows no configs:**  
+  Verify the selected folder contains `general*.bat` and `bin\winws2.exe`.
+
+---
+
+## 🙏 Credits & License
+
+- Upstream project: **[fursonek/smooth](https://github.com/fursonek/smooth)**
+- VPN core: **[XTLS/Xray-core](https://github.com/XTLS/Xray-core)**
+- Zapret bundle: **[Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube)**
+- Telegram WS Proxy: **[valnesfjord/tg-ws-proxy-rs](https://github.com/valnesfjord/tg-ws-proxy-rs)** (port of [Flowseal/tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy))
+
+Licensed under **GPL-3.0** — see [`LICENSE`](LICENSE).  
+Independent project; not affiliated with Microsoft, Telegram, or any VPN provider.
