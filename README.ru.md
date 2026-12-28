@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>Smooth — Bypass Edition</h1>
+<h1>Smooth — Modify Edition</h1>
 
 <p>
   <a href="README.md">English</a> | <b>Русский</b>
