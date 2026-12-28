@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1>Smooth — Bypass Edition</h1>
+<h1>Smooth — Modify Edition</h1>
 
 <p>
   <b>English</b> | <a href="README.ru.md">Русский</a>
@@ -18,11 +18,6 @@
   <img src="https://img.shields.io/badge/Rust-2024-DEA584?style=flat-square&logo=rust" alt="Rust">
   <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="GPL-3.0">
 </p>
-
-<!-- Uncomment after uploading screenshots to docs/images/ -->
-<!--
-<img src="docs/images/island.png" alt="VPN / Zapret / WS island in Smooth" width="100%">
--->
 
 </div>
 
