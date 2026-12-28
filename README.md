@@ -12,8 +12,8 @@
 </p>
 
 <p>
-  <a href="https://github.com/mrn1kel21/smooth-bypass/releases"><img src="https://img.shields.io/github/v/release/YOUR_USERNAME/smooth-bypass?style=flat-square&color=f97316" alt="Release"></a>
-  <a href="https://github.com/mrn1kel21/smooth-bypass/releases"><img src="https://img.shields.io/github/downloads/YOUR_USERNAME/smooth-bypass/total?style=flat-square&color=22c55e" alt="Downloads"></a>
+  <a href="https://github.com/mrn1kel21/smooth-modify/releases"><img src="https://img.shields.io/github/v/release/mrn1kel21/smooth-modify?style=flat-square&color=f97316" alt="Release"></a>
+  <a href="https://github.com/mrn1kel21/smooth-modify/releases"><img src="https://img.shields.io/github/downloads/mrn1kel21/smooth-modify/total?style=flat-square&color=22c55e" alt="Downloads"></a>
   <img src="https://img.shields.io/badge/Windows-10%20%2F%2011-0078D6?style=flat-square&logo=windows" alt="Windows">
   <img src="https://img.shields.io/badge/Rust-2024-DEA584?style=flat-square&logo=rust" alt="Rust">
   <img src="https://img.shields.io/badge/License-GPL--3.0-blue?style=flat-square" alt="GPL-3.0">
@@ -58,7 +58,7 @@ All bypass tools live on a single compact island on the bar — **`[ 🛡 VPN | 
 
 ## 🚀 Quick Start
 
-1. Download `smooth.exe` from [Releases](https://github.com/YOUR_USERNAME/smooth-modify/releases) and run it.
+1. Download `smooth.exe` from [Releases](https://github.com/mrn1kel21/smooth-modify/releases) and run it.
 2. Open **Settings → Bypass** (right-click the bar → Settings).
 3. Click **Download** next to the components you need:
    - **Xray-core** — required for VPN;
